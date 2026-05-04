@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRAVYOO - Premium Indian Food Delivery</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBSbyeKLAGJpn6g6VRJZSqdqoMw-r_NRPE"></script>
+  <style>
+    .hero { min-height: 80vh; display: flex !important; visibility: visible !important; }
+    .food-grid { min-height: 400px; }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <div class="navbar-brand">
+        <i class="fas fa-fire"></i>
+        <span>CRAVYOO</span>
+      </div>
+      
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#offers" class="nav-link">Offers</a></li>
+        <li><a href="#menu" class="nav-link">Menu</a></li>
+        <li><a href="#contact" class="nav-link">About</a></li>
+      </ul>
+
+      <div class="navbar-actions">
+        <div class="search-bar-container">
+          <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" id="globalSearch" placeholder="Search your favorite food...">
+          </div>
+          <div class="search-suggestions" id="searchSuggestions" style="display: none;"></div>
+        </div>
+        <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="whatsapp-btn" title="Chat on WhatsApp" onclick="window.open('https://wa.me/918015162789?text=Hi%20CRAVYOO!%20I%20would%20like%20to%20order%20food.', '_blank')">
+          <i class="fab fa-whatsapp"></i>
+        </button>
+        <button class="cart-btn" id="cartBtn">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fas fa-crown"></i> Premium Food Delivery</div>
+      <h1 class="hero-title">Hungry? <br>Order from <span class="highlight">CRAVYOO</span></h1>
+      <p class="hero-subtitle">Bringing the best restaurants from your city to your doorstep. Fast, fresh, and premium.</p>
+      
+      <div class="hero-search-container">
+        <div class="hero-search glass-card">
+          <div class="location-group">
+            <i class="fas fa-location-dot"></i>
+            <input type="text" id="addressInput" placeholder="Enter delivery address">
+            <button class="btn-location" id="currentLocationBtn" title="Detect Location">
+              <i class="fas fa-crosshairs"></i>
+            </button>
+          </div>
+          <div class="search-divider"></div>
+          <div class="search-group">
+            <i class="fas fa-utensils"></i>
+            <input type="text" id="mainSearchInput" placeholder="Search food, restaurants...">
+            <div class="hero-search-suggestions" id="heroSearchSuggestions"></div>
+          </div>
+          <button class="btn btn-primary" id="findFoodBtn">Find Food Now</button>
+        </div>
+        <div id="locationError" class="location-error" style="display: none;"></div>
+      </div>
+      
+      <div class="hero-tags">
+        <span class="tag"><i class="fas fa-flame"></i> 30 Min Delivery</span>
+        <span class="tag"><i class="fas fa-truck"></i> Free Delivery Above ₹299</span>
+        <span class="tag"><i class="fas fa-star"></i> 4.8+ Rating</span>
+      </div>
+    </div>
+    
+    <div class="hero-image">
+      <div class="food-slider" id="foodSlider">
+        <img src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=800&fit=crop" alt="Biryani" class="slider-img active">
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&fit=crop" alt="Pizza" class="slider-img">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&fit=crop" alt="Burger" class="slider-img">
+        <img src="https://images.unsplash.com/photo-1563379091339-03b21ef4a4f8?w=800&fit=crop" alt="North Indian" class="slider-img">
+        <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=800&fit=crop" alt="Dessert" class="slider-img">
+      </div>
+      <div class="slider-dots" id="sliderDots"></div>
+    </div>
+  </section>
+
+  <!-- Offers Section -->
+  <section class="offers" id="offers">
+    <div class="section-header">
+      <h2>Special Offers 🎁</h2>
+      <p>Don't miss out on these amazing deals</p>
+    </div>
+    <div class="offers-grid">
+      <div class="offer-card" data-offer-id="1" onclick="showOfferDetail(this)">
+        <div class="offer-badge">50% OFF</div>
+        <i class="fas fa-gift"></i>
+        <h3>First Order Discount</h3>
+        <p>Get 50% off on your first order.</p>
+        <small>Use code: FIRST50</small>
+      </div>
+      <div class="offer-card" data-offer-id="2" onclick="showOfferDetail(this)">
+        <div class="offer-badge">FREE</div>
+        <i class="fas fa-truck-fast"></i>
+        <h3>Free Delivery</h3>
+        <p>Free delivery on orders above ₹299.</p>
+        <small>No minimum order requirements</small>
+      </div>
+      <div class="offer-card" data-offer-id="3" onclick="showOfferDetail(this)">
+        <div class="offer-badge">COMBO</div>
+        <i class="fas fa-bowl-food"></i>
+        <h3>Festival Combos</h3>
+        <p>Save up to ₹150 on special meal combos.</p>
+        <small>Limited time offer</small>
+      </div>
+      <div class="offer-card" data-offer-id="4" onclick="showOfferDetail(this)">
+        <div class="offer-badge">BUY 1 GET 1</div>
+        <i class="fas fa-pizza-slice"></i>
+        <h3>Pizza Bonanza</h3>
+        <p>Buy 1 pizza get 1 absolutely free.</p>
+        <small>Valid on select items</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="categories-section">
+    <div class="section-header">
+      <h2>Popular Cuisines 🍕</h2>
+      <p>Eat what makes you happy</p>
+    </div>
+    <div class="categories-scroll">
+      <div class="category-item" data-category="South Indian">
+        <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=100&h=100&fit=crop" alt="South Indian">
+        <span>South Indian</span>
+      </div>
+      <div class="category-item" data-category="North Indian">
+        <img src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=100&h=100&fit=crop" alt="North Indian">
+        <span>North Indian</span>
+      </div>
+      <div class="category-item" data-category="Biryani">
+        <img src="https://images.unsplash.com/photo-1563379091339-03b21ef4a4f8?w=100&h=100&fit=crop" alt="Biryani">
+        <span>Biryani</span>
+      </div>
+      <div class="category-item" data-category="Chinese">
+        <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=100&h=100&fit=crop" alt="Chinese">
+        <span>Chinese</span>
+      </div>
+      <div class="category-item" data-category="Pizza">
+        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=100&h=100&fit=crop" alt="Pizza">
+        <span>Pizza</span>
+      </div>
+      <div class="category-item" data-category="Burger">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=100&h=100&fit=crop" alt="Burger">
+        <span>Burger</span>
+      </div>
+      <div class="category-item" data-category="Shawarma">
+        <img src="https://images.unsplash.com/photo-1561651823-34feb02250e4?w=100&h=100&fit=crop" alt="Shawarma">
+        <span>Shawarma</span>
+      </div>
+      <div class="category-item" data-category="Street Food">
+        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=100&h=100&fit=crop" alt="Street Food">
+        <span>Street Food</span>
+      </div>
+      <div class="category-item" data-category="BBQ">
+        <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=100&h=100&fit=crop" alt="BBQ">
+        <span>BBQ</span>
+      </div>
+      <div class="category-item" data-category="Desserts">
+        <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=100&h=100&fit=crop" alt="Desserts">
+        <span>Desserts</span>
+      </div>
+      <div class="category-item" data-category="Beverages">
+        <img src="https://images.unsplash.com/photo-1546173159-315724a31696?w=100&h=100&fit=crop" alt="Beverages">
+        <span>Beverages</span>
+      </div>
+      <div class="category-item" data-category="Bakery">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=100&h=100&fit=crop" alt="Bakery">
+        <span>Bakery</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Food Menu Section -->
+  <section class="menu-section" id="menu">
+    <div class="section-header">
+      <h2>Our Menu</h2>
+      <p>Handpicked dishes from top restaurants</p>
+    </div>
+
+    <div class="menu-controls">
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="all">All Items</button>
+        <button class="filter-btn" data-filter="veg">
+          <i class="fas fa-leaf"></i> Vegetarian
+        </button>
+        <button class="filter-btn" data-filter="non-veg">
+          <i class="fas fa-drumstick-bite"></i> Non-Veg
+        </button>
+      </div>
+
+      <div class="sort-group">
+        <select id="sortSelect">
+          <option value="popular">Sort by: Popular</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="rating">Rating: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="food-grid" id="foodGrid"></div>
+  </section>
+
+  <!-- Why Choose CRAVYOO Section -->
+  <section class="why-section">
+    <div class="section-header">
+      <h2>Why Choose CRAVYOO?</h2>
+      <p>Experience the best food delivery service</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <i class="fas fa-bolt"></i>
+        <h3>Lightning Fast</h3>
+        <p>Guaranteed delivery in 30 minutes or get 50% cashback</p>
+      </div>
+      <div class="why-card">
+        <i class="fas fa-shield"></i>
+        <h3>100% Safe</h3>
+        <p>Contactless delivery and hygiene-certified restaurants</p>
+      </div>
+      <div class="why-card">
+        <i class="fas fa-star"></i>
+        <h3>Best Quality</h3>
+        <p>Only rated restaurants and verified customer reviews</p>
+      </div>
+      <div class="why-card">
+        <i class="fas fa-credit-card"></i>
+        <h3>Easy Payments</h3>
+        <p>Multiple payment options: UPI, Cards, Wallets, COD</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials" id="testimonials">
+    <div class="section-header">
+      <h2>What Customers Say</h2>
+      <p>Join thousands of happy food lovers</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <p>"CRAVYOO is my go-to app for food delivery. The food arrives hot and on time, every single time!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">R</div>
+          <div>
+            <h4>Rajesh Kumar</h4>
+            <span>Delhi</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <p>"Best food delivery service! Great deals, amazing variety, and super friendly delivery partners."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">P</div>
+          <div>
+            <h4>Priya Sharma</h4>
+            <span>Mumbai</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <p>"The 50% off on first order was incredible! Will definitely keep ordering from CRAVYOO."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">A</div>
+          <div>
+            <h4>Arjun Singh</h4>
+            <span>Bangalore</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq">
+    <div class="section-header">
+      <h2>Frequently Asked Questions</h2>
+      <p>Find answers to common questions</p>
+    </div>
+    <div class="faq-container">
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>What is the minimum order value?</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>We have a minimum order value of ₹100. However, you can get free delivery on orders above ₹299 across all restaurants.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>How long does delivery take?</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>Average delivery time is 30-45 minutes depending on your location and restaurant availability. Real-time tracking available.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Can I cancel my order?</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>Orders can be cancelled within 2 minutes of placing. After that, contact our support team for assistance.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>What payment methods do you accept?</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>We accept UPI, Credit/Debit Cards, Digital Wallets, and Cash on Delivery. Choose your preferred method at checkout.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Download App Section -->
+  <section class="download-app">
+    <div class="download-content">
+      <h2>Download CRAVYOO App</h2>
+      <p>Get exclusive app-only deals and faster checkout</p>
+      <div class="download-buttons">
+        <button class="download-btn">
+          <i class="fab fa-apple"></i>
+          <span>App Store</span>
+        </button>
+        <button class="download-btn">
+          <i class="fab fa-google-play"></i>
+          <span>Google Play</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="contact">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>About CRAVYOO</h4>
+        <p>Your trusted partner for delicious food delivery. We connect you with the best restaurants and ensure fast, fresh delivery to your doorstep.</p>
+        <div class="social-links">
+          <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+          <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#offers">Offers</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Help & Support</h4>
+        <ul>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Return Policy</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Contact Info</h4>
+        <p><i class="fas fa-phone"></i> <strong>CEO: Harini</strong></p>
+        <p><i class="fas fa-mobile-alt"></i> <a href="tel:+918015162789">+91 8015-162-789</a></p>
+        <p><i class="fas fa-envelope"></i> <a href="mailto:support@cravyoo.com">support@cravyoo.com</a></p>
+        <p><i class="fas fa-map-location-dot"></i> Chennai, India</p>
+      </div>
+    </div>
+
+    <div class="footer-divider"></div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2024 CRAVYOO. All Rights Reserved. | Premium Food Delivery Service</p>
+      <div class="payment-methods">
+        <span><i class="fas fa-cc-visa"></i></span>
+        <span><i class="fas fa-cc-mastercard"></i></span>
+        <span><i class="fas fa-wallet"></i></span>
+        <span><i class="fas fa-money-bill"></i></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Modal/Drawer -->
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button class="close-cart" id="closeCart">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="promo-section">
+      <div class="promo-input-group">
+        <input type="text" id="promoInput" placeholder="Enter promo code">
+        <button class="promo-apply-btn" id="applyPromoBtn">Apply</button>
+      </div>
+      <div class="promo-message" id="promoMessage"></div>
+    </div>
+    <div class="cart-summary">
+      <div class="summary-row">
+        <span>Subtotal:</span>
+        <span id="subtotal">₹0</span>
+      </div>
+      <div class="summary-row promo-discount-row" id="promoDiscountRow" style="display:none;">
+        <span>Promo Discount:</span>
+        <span id="promoDiscount" style="color:var(--success);">-₹0</span>
+      </div>
+      <div class="summary-row">
+        <span>Delivery Fee:</span>
+        <span id="deliveryFee">₹40</span>
+      </div>
+      <div class="summary-row">
+        <span>GST (5%):</span>
+        <span id="gst">₹0</span>
+      </div>
+      <div class="summary-row total">
+        <span>Grand Total:</span>
+        <span id="grandTotal">₹0</span>
+      </div>
+    </div>
+    <button class="btn btn-primary btn-block" id="checkoutBtn">Proceed to Checkout</button>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkoutModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Complete Your Order</h2>
+        <button class="modal-close" id="closeCheckout">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <form id="checkoutForm">
+          <!-- Delivery Details -->
+          <div class="form-section">
+            <h3><i class="fas fa-map"></i> Delivery Details</h3>
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="fullName" placeholder="Enter your name" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX" required>
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="email" placeholder="your@email.com">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Delivery Address</label>
+              <textarea id="address" placeholder="Enter your complete delivery address" rows="3" required></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>City</label>
+                <input type="text" id="city" placeholder="Your city" required>
+              </div>
+              <div class="form-group">
+                <label>Postal Code</label>
+                <input type="text" id="postalCode" placeholder="PIN code" required>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Method -->
+          <div class="form-section">
+            <h3><i class="fas fa-credit-card"></i> Payment Method</h3>
+            <div class="payment-options">
+              <label class="payment-option">
+                <input type="radio" name="payment" value="UPI" checked>
+                <span class="payment-label">
+                  <i class="fas fa-qrcode"></i>
+                  UPI
+                  <small>Google Pay, PhonePe, Paytm</small>
+                </span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="Card">
+                <span class="payment-label">
+                  <i class="fas fa-credit-card"></i>
+                  Debit/Credit Card
+                  <small>Visa, Mastercard, RuPay</small>
+                </span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="Wallet">
+                <span class="payment-label">
+                  <i class="fas fa-wallet"></i>
+                  Digital Wallet
+                  <small>PayTM, Amazon Pay</small>
+                </span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="COD">
+                <span class="payment-label">
+                  <i class="fas fa-money-bill"></i>
+                  Cash on Delivery
+                  <small>Pay when it arrives</small>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Special Instructions -->
+          <div class="form-section">
+            <h3><i class="fas fa-pen"></i> Special Instructions</h3>
+            <textarea id="instructions" placeholder="Any special requests? (Optional)" rows="2"></textarea>
+          </div>
+
+          <!-- Order Summary -->
+          <div class="order-summary">
+            <h3>Order Summary</h3>
+            <div id="summaryItems"></div>
+            <div class="summary-totals">
+              <div class="summary-row">
+                <span>Subtotal:</span>
+                <span id="summarySubtotal">₹0</span>
+              </div>
+              <div class="summary-row">
+                <span>Delivery:</span>
+                <span id="summaryDelivery">₹40</span>
+              </div>
+              <div class="summary-row">
+                <span>GST (5%):</span>
+                <span id="summaryGST">₹0</span>
+              </div>
+              <div class="summary-row total">
+                <span>Total:</span>
+                <span id="summaryTotal">₹0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-large">
+              <i class="fas fa-check"></i> Place Order
+            </button>
+            <button type="button" class="btn btn-secondary" id="cancelCheckout">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div class="modal" id="successModal">
+    <div class="modal-content modal-success">
+      <div class="success-animation">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <h2>Order Placed Successfully!</h2>
+      <p id="successMessage"></p>
+      <div class="success-details" id="successDetails"></div>
+      
+      <div class="tracking-container">
+        <h3>Track Your Order</h3>
+        <div class="tracking-steps">
+          <div class="step active">
+            <div class="step-icon"><i class="fas fa-check"></i></div>
+            <span>Confirmed</span>
+          </div>
+          <div class="step active">
+            <div class="step-icon"><i class="fas fa-fire-burner"></i></div>
+            <span>Cooking</span>
+          </div>
+          <div class="step">
+            <div class="step-icon"><i class="fas fa-motorcycle"></i></div>
+            <span>On the Way</span>
+          </div>
+          <div class="step">
+            <div class="step-icon"><i class="fas fa-house-chimney"></i></div>
+            <span>Delivered</span>
+          </div>
+        </div>
+        <div class="tracking-line">
+          <div class="tracking-progress" style="width: 40%;"></div>
+        </div>
+      </div>
+      
+      <button class="btn btn-primary" id="continueShoppingBtn">Continue Shopping</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <i class="fas fa-check-circle"></i>
+    <span id="toastMessage"></span>
+  </div>
+
+  <!-- Food Detail Modal -->
+  <div class="modal" id="foodDetailModal">
+    <div class="modal-content food-detail-modal">
+      <button class="modal-close" id="closeFoodDetail">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="food-detail-container">
+        <div class="food-detail-image">
+          <img id="detailFoodImage" src="" alt="Food">
+          <div class="food-detail-badge" id="detailFoodBadge"></div>
+        </div>
+        <div class="food-detail-info">
+          <h2 id="detailFoodName"></h2>
+          <p id="detailFoodRestaurant" class="restaurant-name"></p>
+          <div class="food-detail-rating">
+            <div class="stars" id="detailStars"></div>
+            <span id="detailRating"></span>
+          </div>
+          <p id="detailFoodDesc" class="food-description"></p>
+          
+          <div class="detail-section">
+            <h4>Ingredients</h4>
+            <p id="detailIngredients"></p>
+          </div>
+
+          <div class="detail-options">
+            <div class="spice-level">
+              <label>Spice Level:</label>
+              <select id="spiceLevel">
+                <option value="mild">Mild</option>
+                <option value="medium" selected>Medium</option>
+                <option value="hot">Hot</option>
+              </select>
+            </div>
+            <div class="food-type" id="foodType"></div>
+          </div>
+
+          <div class="detail-price">
+            <span class="price-original" id="detailPriceOriginal"></span>
+            <span class="price-current" id="detailPriceCurrent"></span>
+            <span class="price-discount" id="detailDiscount"></span>
+          </div>
+
+          <div class="detail-actions">
+            <div class="qty-selector-large">
+              <button id="qtyDecrease">−</button>
+              <input type="number" id="detailQty" value="1" min="1" max="10">
+              <button id="qtyIncrease">+</button>
+            </div>
+            <button class="btn btn-primary" id="addToCartFromModal" style="flex: 1;">Add to Cart</button>
+          </div>
+
+          <div class="detail-reviews">
+            <h4>Customer Reviews</h4>
+            <div id="detailReviews"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offer Detail Modal -->
+  <div class="modal" id="offerDetailModal">
+    <div class="modal-content offer-detail-modal">
+      <button class="modal-close" id="closeOfferDetail">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="offer-detail-container">
+        <div class="offer-header">
+          <div class="offer-icon" id="offerIcon"></div>
+          <h2 id="offerTitle"></h2>
+          <p id="offerSubtitle"></p>
+        </div>
+
+        <div class="offer-body">
+          <div class="offer-code-box">
+            <label>Coupon Code:</label>
+            <div class="code-display">
+              <span id="couponCode"></span>
+              <button class="btn-copy" onclick="copyCouponCode()">Copy</button>
+            </div>
+          </div>
+
+          <div class="offer-details">
+            <h3>Offer Details</h3>
+            <p id="offerDescription"></p>
+          </div>
+
+          <div class="offer-terms">
+            <h3>Terms & Conditions</h3>
+            <ul id="offerTerms"></ul>
+          </div>
+
+          <div class="eligible-items">
+            <h3>Eligible Items</h3>
+            <div id="eligibleItems" class="items-grid"></div>
+          </div>
+
+          <button class="btn btn-primary btn-block" onclick="applyOfferAndShop()" style="margin-top: 2rem;">
+            <i class="fas fa-shopping-cart"></i> Shop Now with This Offer
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Coupon Popup -->
+  <div class="coupon-popup" id="couponPopup">
+    <div class="coupon-popup-content">
+      <button class="coupon-close" id="closeCoupon"><i class="fas fa-times"></i></button>
+      <div class="coupon-icon">🎉</div>
+      <h3>Exclusive Offer!</h3>
+      <p>Use code <strong>WELCOME25</strong> and get <strong>25% OFF</strong> on your first order!</p>
+      <div class="coupon-code-display">
+        <span>WELCOME25</span>
+        <button onclick="navigator.clipboard.writeText('WELCOME25'); showToast('Code copied!')">Copy</button>
+      </div>
+      <small>Valid for new users • Min order ₹200</small>
+    </div>
+  </div>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Chat Support -->
+  <div class="chat-support" id="chatSupport">
+    <div class="chat-bubble">
+      <i class="fas fa-comment-dots"></i>
+    </div>
+    <div class="chat-window">
+      <div class="chat-header">
+        <h4>CRAVYOO Support</h4>
+        <button class="close-chat"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="chat-body">
+        <p>Hi there! How can we help you today?</p>
+      </div>
+      <div class="chat-footer">
+        <input type="text" placeholder="Type a message...">
+        <button><i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <i class="fas fa-check-circle"></i>
+    <span id="toastMessage"></span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
